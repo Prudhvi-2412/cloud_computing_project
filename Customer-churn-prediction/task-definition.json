@@ -1,0 +1,29 @@
+{
+  "family": "churn-prediction-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::347156581268:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "churn-prediction-container",
+      "image": "347156581268.dkr.ecr.ap-south-1.amazonaws.com/churn-prediction:latest",
+      "portMappings": [
+        {
+          "containerPort": 5000,
+          "protocol": "tcp"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/churn-prediction",
+          "awslogs-region": "ap-south-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      },
+      "essential": true
+    }
+  ]
+}

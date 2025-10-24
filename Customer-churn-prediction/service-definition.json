@@ -1,0 +1,14 @@
+{
+  "cluster": "churn-prediction-cluster",
+  "serviceName": "churn-prediction-service",
+  "taskDefinition": "churn-prediction-task",
+  "launchType": "FARGATE",
+  "desiredCount": 1,
+  "networkConfiguration": {
+    "awsvpcConfiguration": {
+      "subnets": ["subnet-0cb542d9c3bca29e3", "subnet-0e05bd8252c6ea3f9"],
+      "securityGroups": ["sg-0e8d5958428df5d52"],
+      "assignPublicIp": "ENABLED"
+    }
+  }
+}

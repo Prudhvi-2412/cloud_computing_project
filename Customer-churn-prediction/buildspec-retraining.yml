@@ -1,0 +1,28 @@
+# buildspec-retraining.yml
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "🔧 Installing dependencies..."
+      - pip install boto3 scikit-learn pandas numpy joblib xgboost
+
+  pre_build:
+    commands:
+      - echo "📁 Checking files..."
+      - pwd
+      - ls -la
+      - ls -la src/
+
+  build:
+    commands:
+      - echo "🤖 Starting automated retraining..."
+      - cd src && python automated_retraining.py
+
+  post_build:
+    commands:
+      - echo "✅ Automated retraining completed on `date`"
+
+artifacts:
+  files:
+    - '**/*'
