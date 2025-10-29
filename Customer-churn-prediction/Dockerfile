@@ -13,7 +13,9 @@ WORKDIR /app
 # --------------------------------------------------
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
+    g++ \
     curl \
+    build-essential \
     && rm -rf /var/lib/apt/lists/*
 
 # --------------------------------------------------
@@ -33,7 +35,6 @@ COPY . .
 # --------------------------------------------------
 RUN mkdir -p data/raw data/processed models
 
-
 # --------------------------------------------------
 # 8️⃣ Environment variables
 # --------------------------------------------------
@@ -47,6 +48,6 @@ ENV FLASK_ENV=production
 EXPOSE 5000 8501
 
 # --------------------------------------------------
-# 🔟 Start both Flask and Streamlit together
+# 🔟 FIXED: Simple CMD for production (Flask only)
 # --------------------------------------------------
-CMD ["bash", "-c", "python app/main.py & streamlit run app/streamlit_app.py --server.port=8501 --server.address=0.0.0.0"]
+CMD ["python", "app/main.py"]
