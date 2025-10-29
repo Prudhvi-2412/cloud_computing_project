@@ -203,37 +203,40 @@ def show_single_prediction(predictor):
         st.subheader("📋 Quick Info")
         st.info("Fill the form and click 'Predict Churn Risk'")
         
-        if submitted:
-            with st.spinner("Analyzing customer data..."):
-                customer_data = {
-                    "customerID": customer_id,
-                    "gender": gender,
-                    "SeniorCitizen": senior_citizen,
-                    "Partner": partner,
-                    "Dependents": dependents,
-                    "tenure": tenure,
-                    "PhoneService": phone_service,
-                    "MultipleLines": multiple_lines,
-                    "InternetService": internet_service,
-                    "OnlineSecurity": online_security,
-                    "OnlineBackup": online_backup,
-                    "DeviceProtection": device_protection,
-                    "TechSupport": tech_support,
-                    "StreamingTV": streaming_tv,
-                    "StreamingMovies": streaming_movies,
-                    "Contract": contract,
-                    "PaperlessBilling": paperless_billing,
-                    "PaymentMethod": payment_method,
-                    "MonthlyCharges": monthly_charges,
-                    "TotalCharges": total_charges
-                }
-                
-                success, result = predictor.predict_single(customer_data)
-                
-                if success:
-                    display_prediction_results(result)
-                else:
-                    st.error(f"Prediction failed: {result}")
+    # --- THIS IS THE FIX ---
+    # The 'if submitted:' block is now un-indented (moved out of 'with col2:')
+    # This will make the results display *below* the columns, using the full page width.
+    if submitted:
+        with st.spinner("Analyzing customer data..."):
+            customer_data = {
+                "customerID": customer_id,
+                "gender": gender,
+                "SeniorCitizen": senior_citizen,
+                "Partner": partner,
+                "Dependents": dependents,
+                "tenure": tenure,
+                "PhoneService": phone_service,
+                "MultipleLines": multiple_lines,
+                "InternetService": internet_service,
+                "OnlineSecurity": online_security,
+                "OnlineBackup": online_backup,
+                "DeviceProtection": device_protection,
+                "TechSupport": tech_support,
+                "StreamingTV": streaming_tv,
+                "StreamingMovies": streaming_movies,
+                "Contract": contract,
+                "PaperlessBilling": paperless_billing,
+                "PaymentMethod": payment_method,
+                "MonthlyCharges": monthly_charges,
+                "TotalCharges": total_charges
+            }
+            
+            success, result = predictor.predict_single(customer_data)
+            
+            if success:
+                display_prediction_results(result)
+            else:
+                st.error(f"Prediction failed: {result}")
 
 # Helper function to generate human-readable reasons for churn predictions
 def generate_human_readable_reason(feature, contribution, risk_level):

@@ -660,8 +660,17 @@ def get_analytics_summary():
             })
         
         # Get all predictions from DynamoDB
-        response = prediction_table.scan()
-        predictions = response.get('Items', [])
+        predictions = []
+        scan_kwargs = {}
+        
+        while True:
+            response = prediction_table.scan(**scan_kwargs)
+            predictions.extend(response.get('Items', []))
+            
+            if 'LastEvaluatedKey' in response:
+                scan_kwargs['ExclusiveStartKey'] = response['LastEvaluatedKey']
+            else:
+                break
         
         if not predictions:
             return jsonify({
